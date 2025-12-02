@@ -12,10 +12,10 @@
 		<relativePath/>
 	</parent>
 
-	<groupId>com.deportivox</groupId>
-	<artifactId>pokemon-advanced-service</artifactId>
+	<groupId>com.pokemon</groupId>
+	<artifactId>pokemonAPI</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>pokemon-advanced-service</name>
+	<name>pokemonAPI</name>
 
 	<properties>
 		<java.version>17</java.version>
@@ -23,6 +23,9 @@
 		<lombok.version>1.18.34</lombok.version>
 		<maven.compiler.source>17</maven.compiler.source>
 		<maven.compiler.target>17</maven.compiler.target>
+
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 	</properties>
 
 	<dependencies>
