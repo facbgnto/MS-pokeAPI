@@ -16,7 +16,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/pokemon")
+@RequestMapping("/api/v2/pokemon")
 public class PokemonController {
 
     private final PokemonRepository pokemonRepository;
@@ -134,4 +134,8 @@ public class PokemonController {
     ) {
         return expFilterService.filterByBaseExp(type, minExp);
     }
+
+
+
+
 }
