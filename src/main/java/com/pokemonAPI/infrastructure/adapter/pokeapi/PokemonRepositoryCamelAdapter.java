@@ -7,6 +7,7 @@ import com.pokemonAPI.domain.model.PokemonStats;
 import com.pokemonAPI.domain.ports.PokemonRepository;
 import org.apache.camel.CamelExecutionException;
 import org.apache.camel.ProducerTemplate;
+import org.apache.camel.component.direct.DirectConsumerNotAvailableException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
@@ -28,7 +29,7 @@ public class PokemonRepositoryCamelAdapter implements PokemonRepository {
     public List<String> findPokemonNamesByType(String type) {
         log.info("Buscando pokémon por tipo: {}", type);
         return callCamelRoute(
-                "direct:getByType",
+                "direct:getPokemonByType",   // 👈 DEBE COINCIDIR CON CamelRoutesConfig
                 "type",
                 type,
                 List.class
@@ -78,10 +79,17 @@ public class PokemonRepositoryCamelAdapter implements PokemonRepository {
                 throw rnf; // la maneja GlobalExceptionHandler -> 404
             }
 
-            // Errores funcionales de PokeAPI
+            // Errores funcionales / técnicos de PokeAPI
             if (cause instanceof PokeApiException pae) {
                 log.error("Error de PokeAPI desde Camel: {}", pae.getMessage(), pae);
                 throw pae; // la maneja GlobalExceptionHandler -> POKEAPI_ERROR (500/503)
+            }
+
+            // Route Camel no registrada o mal nombrada
+            if (cause instanceof DirectConsumerNotAvailableException dcna) {
+                String msg = "Ruta Camel no disponible: " + uri;
+                log.error(msg + " - {}", dcna.getMessage());
+                throw new PokeApiException(msg, dcna); // terminará en handler de PokeApiException
             }
 
             // Cualquier otra cosa rara, se propaga como 500 genérico
